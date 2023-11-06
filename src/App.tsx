@@ -1,26 +1,30 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import PoliticaCookies from "./views/PoliticaCookies";
+import Home from "./views/Home";
+import Layout from "./components/Layout";
+import { ThemeProvider } from "styled-components";
+import { defaultTheme } from "./config/theme";
+import NavHeader from "./components/NavHeader";
+import ContactUs from "./components/Arcontacus";
+import FormularioPresupuesto from "./views/FormularioPresupuesto";
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider theme={defaultTheme}>
+      <NavHeader />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="PoliticaDeCookies" element={<PoliticaCookies />} />
+            <Route
+              path="/FormularioPresupuesto"
+              element={<FormularioPresupuesto />}
+            />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+      <ContactUs />
+    </ThemeProvider>
   );
 }
-
-export default App;

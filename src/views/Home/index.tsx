@@ -1,0 +1,65 @@
+import React, { useEffect, useState } from "react";
+import {
+  Container,
+  Section,
+  LeftIntroduction,
+  TitleIntroduction,
+  DefinitionIntroduction,
+  RightIntroduction,
+} from "./style";
+import PuzzleCTF from "./../../assets/images/puzzleCTF.png";
+import WaveAnimation from "./components/wave";
+import OurService from "./components/OurServices";
+import Faq from "../../components/FAQ";
+import ToolsProgram from "./components/ToolsProgram";
+import BudgetFooter from "./components/BudgetFooter";
+import ContactUs from "../../components/Arcontacus";
+import StepProduction from "./components/StepProduction";
+
+const Home: React.FC = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [showBudgetFooter, setShowBudgetFooter] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!isScrolled) {
+        setIsScrolled(true);
+        setTimeout(() => {
+          setShowBudgetFooter(true);
+        }, 1000);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [isScrolled]);
+
+  return (
+    <>
+      <Container title="Suscripción">
+        <LeftIntroduction>
+          <TitleIntroduction>
+            Te ayudamos a encajar las piezas
+          </TitleIntroduction>
+          <DefinitionIntroduction>
+            Somos especialistas en transformación digital, desarrollo de
+            aplicaciones web e integración de sistemas
+          </DefinitionIntroduction>
+        </LeftIntroduction>
+        <RightIntroduction>
+          <img src={PuzzleCTF} alt="" />
+        </RightIntroduction>
+        <WaveAnimation />
+      </Container>
+      <OurService />
+      <Faq />
+
+      <StepProduction />
+      <ToolsProgram />
+      <Section>asdf</Section>
+      {showBudgetFooter && <BudgetFooter />}
+    </>
+  );
+};
+
+export default Home;
