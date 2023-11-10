@@ -9,9 +9,10 @@ import {
 
 const links = [
   { text: "Inicio", url: "/" },
-  { text: "Servicios", url: "/contact" },
-  { text: "Contact Us", url: "/contact" },
-  { text: "Carreras", url: "/contact" },
+  { text: "Servicios", url: "/service" },
+  { text: "Portfolio", url: "/portfolio" },
+  { text: "Contact Us", url: "/FormularioPresupuesto" },
+  { text: "About Us", url: "/carreras" },
   { text: "Politica de cookies", url: "/PoliticaDeCookies" },
 ];
 

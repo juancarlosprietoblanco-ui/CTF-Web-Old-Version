@@ -7,6 +7,9 @@ import { defaultTheme } from "./config/theme";
 import NavHeader from "./components/NavHeader";
 import ContactUs from "./components/Arcontacus";
 import FormularioPresupuesto from "./views/FormularioPresupuesto";
+import Service from "./views/Service";
+import Portfolio from "./views/Portflio";
+import About from "./views/About";
 
 export default function App() {
   return (
@@ -18,9 +21,12 @@ export default function App() {
             <Route index element={<Home />} />
             <Route path="PoliticaDeCookies" element={<PoliticaCookies />} />
             <Route
-              path="/FormularioPresupuesto"
+              path="FormularioPresupuesto"
               element={<FormularioPresupuesto />}
             />
+            <Route path="service" element={<Service />} />
+            <Route path="about" element={<About />} />
+            <Route path="portfolio" element={<Portfolio />} />
           </Route>
         </Routes>
       </BrowserRouter>

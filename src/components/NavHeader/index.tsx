@@ -126,7 +126,7 @@ const NavHeader: React.FC = () => {
           className={isMobileMenuOpen ? "active" : ""}
         >
           <ul className="navbar-nav">
-            <DropdownMenu
+            {/* <DropdownMenu
               label="Categories"
               dropdownId="my-dropdown-id"
               activeDropdown={activeDropdown}
@@ -139,12 +139,18 @@ const NavHeader: React.FC = () => {
               activeDropdown={activeDropdown}
               handleDropdownClick={handleDropdownClick}
               customItems={customItemsForBlog}
-            />
+            /> */}
             <li>
-              <a href="/">About</a>
+              <a href="/service">Servicio</a>
             </li>
             <li>
-              <a href="/">Contact</a>
+              <a href="/portfolio">Porfolio</a>
+            </li>
+            <li>
+              <a href="/about">About</a>
+            </li>
+            <li>
+              <a href="/FormularioPresupuesto">Contact</a>
             </li>
           </ul>
         </NavbarMenu>

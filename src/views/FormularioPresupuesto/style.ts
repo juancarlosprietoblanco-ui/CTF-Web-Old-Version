@@ -1,19 +1,20 @@
 import styled from "styled-components";
 
 export const FormContainer = styled.div`
-  padding-top: 9rem;
+  padding: 9rem 0 4rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2rem;
   @media (max-width: 768px) {
-    padding-top: 6rem;
+    padding: 6rem 0 4rem;
   }
 `;
 
 export const TitleForm = styled.h1`
   font-weight: 600;
   font-size: 30px;
+  padding: 0 2rem;
 `;
 export const SubTitleForm = styled.h2`
   font-weight: 500;
@@ -24,6 +25,7 @@ export const DefinitionForm = styled.div`
   font-weight: 500;
   font-size: 17px;
   color: #666;
+  padding: 0 10%;
 `;
 
 export const FormSectionPersonalContactFirst = styled.div`
@@ -63,6 +65,7 @@ export const FormSectionHelp = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
 `;
 
 export const FormWrapper = styled.div`
@@ -116,7 +119,7 @@ export const CheckboxContainer = styled.label`
   padding-left: 35px;
   margin-bottom: 12px;
   cursor: pointer;
-  font-size: 22px;
+  font-size: 17px;
   user-select: none;
 `;
 
@@ -167,4 +170,31 @@ export const Textarea = styled.textarea`
   padding: 16px;
   resize: none;
   overflow: hidden;
+`;
+
+export const FormPrivacy = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+`;
+export const FormPrivacyText = styled.div`
+  display: flex;
+`;
+
+export const FromButtonSection = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+`;
+
+export const FromButton = styled.button`
+  cursor: ${({ disabled }) => (disabled ? "not-allowed" : "pointer")};
+  opacity: ${({ disabled }) => (disabled ? "0.5" : "1")};
+  padding: 0.3em 1em;
+  color: ${({ theme }) => theme.colors.principal.pure};
+  border-radius: 10px;
+  border: none;
+  font-size: 19px;
+  font-weight: 600;
+  background-color: ${({ theme }) => theme.colors.principal.codetofit};
 `;

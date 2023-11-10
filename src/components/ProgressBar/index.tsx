@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Circle,
   Container,
@@ -19,7 +19,6 @@ import {
 const ProgresBar = () => {
   const [currentActive, setCurrentActive] = useState(1);
   const totalCircles = 7;
-  const containerRef = useRef<HTMLDivElement>(null);
   const textArrayLeft = [
     [
       "Comprender y Materializar tu Visión",
@@ -63,28 +62,35 @@ const ProgresBar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (containerRef.current) {
-        const { scrollHeight, clientHeight } = containerRef.current;
-        const maxScroll = scrollHeight - clientHeight;
-        const scrolled = containerRef.current.scrollTop;
-        const percentScrolled = scrolled / maxScroll;
-        const activeStep = Math.ceil(percentScrolled * totalCircles);
-        setCurrentActive(activeStep);
-      }
+      // Obtén la altura total del documento considerando el tamaño de la ventana
+      const documentHeight = Math.max(
+        document.body.scrollHeight,
+        document.body.offsetHeight,
+        document.documentElement.clientHeight,
+        document.documentElement.scrollHeight,
+        document.documentElement.offsetHeight
+      );
+      const windowHeight = window.innerHeight;
+      const maxScroll = documentHeight - windowHeight;
+      const minScroll = 0;
+
+      const scrolled = window.scrollY;
+
+      const validScrolled = Math.min(Math.max(scrolled, minScroll), maxScroll);
+
+      const percentScrolled = validScrolled / maxScroll;
+
+      const activeStep = Math.ceil(percentScrolled * (totalCircles - 1)) + 1;
+
+      setCurrentActive(activeStep);
     };
 
-    const currentContainerRef = containerRef.current;
-
-    if (currentContainerRef) {
-      currentContainerRef.addEventListener("scroll", handleScroll);
-    }
+    window.addEventListener("scroll", handleScroll);
 
     return () => {
-      if (currentContainerRef) {
-        currentContainerRef.removeEventListener("scroll", handleScroll);
-      }
+      window.removeEventListener("scroll", handleScroll);
     };
-  }, [containerRef, totalCircles]);
+  }, []);
 
   return (
     <Container>
@@ -97,12 +103,13 @@ const ProgresBar = () => {
           y compromiso en cada paso del proceso.
         </DefinitionProgressBar>
       </TopProgressBar>
-      <ContainerProgress
-        ref={containerRef}
-        // style={{ height: "500px", overflow: "auto" }}
-      >
+      <ContainerProgress>
         <StepTextContainer textPosition={"right"}>
-          <StepTextProgress />
+          <StepTextProgress
+            style={{
+              height: `${((currentActive - 1) / (totalCircles - 1)) * 100}%`,
+            }}
+          />
           {textArrayLeft.map((text, index) => (
             <StepText key={index} hasStep={text[1] !== ""}>
               <TitleStepText>{text[0]}</TitleStepText>
@@ -127,7 +134,11 @@ const ProgresBar = () => {
           ))}
         </ProgressContainer>
         <StepTextContainer textPosition={"left"}>
-          <StepTextProgress />
+          <StepTextProgress
+            style={{
+              height: `${((currentActive - 1) / (totalCircles - 1)) * 100}%`,
+            }}
+          />
           {textArrayRight.map((text, index) => (
             <StepText key={index} hasStep={text[1] !== ""}>
               <TitleStepText>{text[0]}</TitleStepText>
