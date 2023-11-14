@@ -8,7 +8,7 @@ export const PortfolioContainer = styled.div`
 `;
 
 export const PortfolioHeader = styled.div`
-  padding: 8rem 17rem 2rem;
+  padding: 6rem 8% 2rem;
   display: flex;
   /* flex-direction: column; */
   gap: 2rem;
@@ -16,20 +16,54 @@ export const PortfolioHeader = styled.div`
   justify-content: center;
   /* justify-content: space-around; */
   background-color: ${({ theme }) => theme.colors.principal.codetofit};
+  flex-direction: column;
+  @media (max-width: 768px) {
+  }
+`;
+interface DividerProps {
+  title?: boolean;
+}
+
+export const PortfolioHeaderTitle = styled.h1<DividerProps>`
+  color: ${({ theme, title }) =>
+    title ? theme.colors.principal.pure : theme.colors.principal.codetofit};
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.3em;
 `;
 
-export const PortfolioHeaderTitle = styled.h1`
-  color: ${({ theme }) => theme.colors.principal.pure};
+export const Divider = styled.span<DividerProps>`
+  // Estilos para el separador
+  position: relative;
+  /* color: #000; // Color del separador */
+  &:after {
+    content: "";
+    left: -125px;
+    position: absolute;
+    width: 90px; // Ajusta el ancho según tus necesidades
+    height: 3px;
+    background-color: ${({ theme, title }) =>
+      title ? theme.colors.principal.pure : theme.colors.principal.codetofit};
+
+    top: 100%;
+  }
 `;
 
 export const PortfolioHeaderDefinition = styled.p`
   color: ${({ theme }) => theme.colors.principal.pure};
   text-align: center;
+  max-width: 60%;
+  @media (max-width: 768px) {
+    text-align: center;
+    max-width: 100%;
+  }
 `;
 
 export const PortfolioExample = styled.div`
   height: 399px;
+  padding: 0 3rem;
   display: flex;
-  justify-content: center;
+  /* justify-content: center; */
+  flex-direction: column;
   align-items: center;
 `;

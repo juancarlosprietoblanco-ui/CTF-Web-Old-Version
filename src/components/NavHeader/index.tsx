@@ -1,161 +1,126 @@
 import Logo from "../Logo";
 import React, { useState, MouseEvent, useEffect } from "react";
 import {
-  Button,
   Container,
+  Icon,
+  Link,
+  List,
+  ListItem,
+  NavBlack,
+  NavBtn,
+  NavRed,
+  NavWhite,
   NavbarHeader,
   NavbarMenu,
   NavbarWrapper,
+  OpenBtn,
 } from "./style";
-import "font-awesome/css/font-awesome.min.css";
-
-interface CustomItem {
-  label: string;
-  link: string;
-}
-
-interface DropdownProps {
-  label: string;
-  dropdownId: string;
-  activeDropdown: string | null;
-  handleDropdownClick: (
-    event: MouseEvent<HTMLAnchorElement>,
-    dropdownId: string
-  ) => void;
-  customItems: CustomItem[]; // Usa el tipo CustomItem
-}
-
-const DropdownMenu: React.FC<DropdownProps> = ({
-  label,
-  dropdownId,
-  activeDropdown,
-  handleDropdownClick,
-  customItems,
-}) => (
-  <li className="navbar-dropdown">
-    <a
-      href="/"
-      className="dropdown-toggler"
-      onClick={(e) => handleDropdownClick(e, dropdownId)}
-    >
-      {label} <i className="fa fa-angle-down"></i>
-    </a>
-    <ul
-      className={`dropdown ${activeDropdown === dropdownId ? "show" : ""}`}
-      id={dropdownId}
-    >
-      {customItems.map(
-        (
-          item,
-          index // Asegúrate de proporcionar un key único para cada elemento
-        ) => (
-          <li key={index}>
-            <a href={item.link}>{item.label}</a>
-          </li>
-        )
-      )}
-    </ul>
-  </li>
-);
 
 const NavHeader: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
   useEffect(() => {
     const handleScroll = () => {
-      const isTop = window.scrollY < 1;
+      const isTop = window.scrollY > 100;
       if (isTop !== scrolled) {
         setScrolled(isTop);
       }
     };
 
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
     window.addEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleResize);
+
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
     };
   }, [scrolled]);
-  const toggleMenu = (dropdownId: string) => {
-    if (activeDropdown === dropdownId) {
-      setActiveDropdown(null);
-    } else {
-      setActiveDropdown(dropdownId);
-    }
+
+  const [navVisible, setNavVisible] = useState(true);
+
+  const handleOpenNav = () => {
+    setNavVisible(false);
   };
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
+  const handleCloseNav = () => {
+    setNavVisible(true);
   };
-
-  const handleDropdownClick = (
-    event: MouseEvent<HTMLAnchorElement>,
-    dropdownId: string
-  ) => {
-    event.preventDefault(); // Evitar la navegación
-    toggleMenu(dropdownId);
-  };
-
-  const customItemsForCategories: CustomItem[] = [
-    { label: "Custom Action 1", link: "/action1" },
-    { label: "Custom Action 2", link: "/action2" },
-  ];
-
-  const customItemsForBlog: CustomItem[] = [
-    { label: "Custom Blog Category 1", link: "/blog1" },
-    { label: "Custom Blog Category 2", link: "/blog2" },
-  ];
 
   return (
-    <NavbarWrapper>
-      <Container scrolled={scrolled}>
-        <NavbarHeader>
-          <Button
-            className="navbar-toggler "
-            onClick={() => {
-              toggleMobileMenu();
-            }}
-          >
-            <i className="fa fa-bars" aria-hidden="true"></i>
-          </Button>
-          <Logo></Logo>
-        </NavbarHeader>
+    <>
+      {isMobile ? (
+        <NavbarWrapper>
+          <Container scrolled={scrolled}>
+            <NavbarHeader>
+              <Logo />
+              <OpenBtn onClick={handleOpenNav}>
+                <Icon color={"pure"} size={"50px"}>
+                  &#9776;
+                </Icon>
+              </OpenBtn>
+            </NavbarHeader>
+          </Container>
+          <NavBlack className="nav-black" visible={navVisible}>
+            <NavRed className="nav-red" visible={navVisible}>
+              <NavWhite className="nav-white" visible={navVisible}>
+                <NavBtn className="nav-btn close-btn" onClick={handleCloseNav}>
+                  <Icon color={"codetofit"} size={"25px"}>
+                    &#10006;
+                  </Icon>
+                </NavBtn>
 
-        <NavbarMenu
-          scrolled={scrolled}
-          className={isMobileMenuOpen ? "active" : ""}
-        >
-          <ul className="navbar-nav">
-            {/* <DropdownMenu
-              label="Categories"
-              dropdownId="my-dropdown-id"
-              activeDropdown={activeDropdown}
-              handleDropdownClick={handleDropdownClick}
-              customItems={customItemsForCategories}
-            />
-            <DropdownMenu
-              label="Blog"
-              dropdownId="blog"
-              activeDropdown={activeDropdown}
-              handleDropdownClick={handleDropdownClick}
-              customItems={customItemsForBlog}
-            /> */}
-            <li>
-              <a href="/service">Servicio</a>
-            </li>
-            <li>
-              <a href="/portfolio">Porfolio</a>
-            </li>
-            <li>
-              <a href="/about">About</a>
-            </li>
-            <li>
-              <a href="/FormularioPresupuesto">Contact</a>
-            </li>
-          </ul>
-        </NavbarMenu>
-      </Container>
-    </NavbarWrapper>
+                <Logo />
+
+                <List className="list">
+                  <ListItem>
+                    <Link href="/service">Servicio</Link>
+                  </ListItem>
+                  <ListItem>
+                    <Link href="/portfolio">Porfolio</Link>
+                  </ListItem>
+                  <ListItem>
+                    <Link href="/about">About</Link>
+                  </ListItem>
+                  <ListItem>
+                    <Link href="/FormularioPresupuesto">Contact</Link>
+                  </ListItem>
+                </List>
+              </NavWhite>
+            </NavRed>
+          </NavBlack>
+        </NavbarWrapper>
+      ) : (
+        <NavbarWrapper>
+          <Container scrolled={scrolled}>
+            <NavbarHeader>
+              <Logo />
+            </NavbarHeader>
+
+            <NavbarMenu scrolled={scrolled}>
+              <ul className="navbar-nav">
+                <li>
+                  <a href="/service">Servicio</a>
+                </li>
+                <li>
+                  <a href="/portfolio">Porfolio</a>
+                </li>
+                <li>
+                  <a href="/about">About</a>
+                </li>
+                <li>
+                  <a href="/FormularioPresupuesto">Contact</a>
+                </li>
+              </ul>
+            </NavbarMenu>
+          </Container>
+        </NavbarWrapper>
+      )}
+    </>
   );
 };
 

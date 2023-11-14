@@ -1,4 +1,6 @@
+import ExampleProyect from "./ExampleProyect";
 import {
+  Divider,
   PortfolioContainer,
   PortfolioExample,
   PortfolioHeader,
@@ -10,13 +12,23 @@ const Portfolio = () => {
   return (
     <PortfolioContainer>
       <PortfolioHeader>
-        <PortfolioHeaderTitle>Portfolio</PortfolioHeaderTitle>
+        <PortfolioHeaderTitle title={true}>
+          Portafolio
+          <Divider title={true} />
+        </PortfolioHeaderTitle>
         <PortfolioHeaderDefinition>
-          Te mostramos una selección de nuestros mejores prediseños. <br />
-          Elige el que más te guste entre los cientos de ejemplos.
+          En esta página mostramos una selección de algunos de los trabajos que
+          hemos ido realizando con plena dedicación, y de los cuales, nos
+          sentimos orgullosos de poder mostrar a modo de ejemplo e inspiración.
         </PortfolioHeaderDefinition>
       </PortfolioHeader>
-      <PortfolioExample>Aqui los proyectos realizados</PortfolioExample>
+      <PortfolioExample>
+        <PortfolioHeaderTitle title={false}>
+          Algunos de nuestros proyectos
+          <Divider title={false} />
+        </PortfolioHeaderTitle>
+        <ExampleProyect></ExampleProyect>
+      </PortfolioExample>
     </PortfolioContainer>
   );
 };
