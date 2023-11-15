@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import TEST from "../../../assets/images/ElPais.jpeg";
-import Logo from "../../../assets/images/Captura de pantalla 2023-11-10 a las 18.46.21.png";
+// import Logo from "../../../assets/images/Captura de pantalla 2023-11-10 a las 18.46.21.png";
 import {
   ExampleContainer,
   ExampleDefinition,
