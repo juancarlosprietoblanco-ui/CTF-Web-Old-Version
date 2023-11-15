@@ -9,6 +9,7 @@ declare module "styled-components" {
     colors: {
       principal: {
         codetofit: string;
+        secondary: string;
         bold: string;
         green: string;
         orion: string;

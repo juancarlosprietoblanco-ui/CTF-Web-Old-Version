@@ -3,7 +3,6 @@ import styled from "styled-components";
 export const PortfolioContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 4rem;
   background-color: #e4edf0;
 `;
 
@@ -60,10 +59,19 @@ export const PortfolioHeaderDefinition = styled.p`
 `;
 
 export const PortfolioExample = styled.div`
-  height: 399px;
-  padding: 0 3rem;
+  /* height: 399px; */
+  padding: 3rem 3rem;
   display: flex;
+  gap: 4rem;
   /* justify-content: center; */
   flex-direction: column;
   align-items: center;
+`;
+export const PortfolioWrapper = styled.div`
+  /* height: 399px; */
+  /* padding: 0 3rem; */
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
 `;

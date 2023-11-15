@@ -61,8 +61,6 @@ const Faq = () => {
                 </RotatedArrow>
               </div>
             </TitleFaq>
-
-            {/* <Divider className="divider" /> */}
             <FaqDefinition className={isOpen[i] ? "active" : ""}>
               <br />
               <p>

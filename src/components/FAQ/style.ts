@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import Arrow from "../../assets/svg/Arrow";
 
 export const FaqSection = styled.div`
   background-color: ${({ theme }) => theme.colors.principal.codetofit};

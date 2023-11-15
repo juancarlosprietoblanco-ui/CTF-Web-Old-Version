@@ -6,6 +6,7 @@ import {
   PortfolioHeader,
   PortfolioHeaderDefinition,
   PortfolioHeaderTitle,
+  PortfolioWrapper,
 } from "./style";
 
 const Portfolio = () => {
@@ -27,7 +28,13 @@ const Portfolio = () => {
           Algunos de nuestros proyectos
           <Divider title={false} />
         </PortfolioHeaderTitle>
-        <ExampleProyect></ExampleProyect>
+        <PortfolioWrapper>
+          <ExampleProyect></ExampleProyect>
+          <ExampleProyect></ExampleProyect> <ExampleProyect></ExampleProyect>{" "}
+          <ExampleProyect></ExampleProyect> <ExampleProyect></ExampleProyect>{" "}
+          <ExampleProyect></ExampleProyect> <ExampleProyect></ExampleProyect>{" "}
+          <ExampleProyect></ExampleProyect>
+        </PortfolioWrapper>
       </PortfolioExample>
     </PortfolioContainer>
   );
