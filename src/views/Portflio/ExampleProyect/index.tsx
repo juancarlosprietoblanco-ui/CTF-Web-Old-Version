@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
-// import TEST from "../../../assets/images/ElPais.jpeg";
+import ElPais from "../../../assets/images/ElPais.jpeg";
+
 import Logo from "../../../assets/images/Captura de pantalla 2023-11-10 a las 18.46.21.png";
 import {
   ExampleContainer,
@@ -34,7 +35,7 @@ const ExampleProyect = () => {
         <Overlay />
         <InnerContainer>
           <ImagePreview
-            src={Logo}
+            src={ElPais}
             alt="Web Page Preview"
             isHovered={isHovered}
           />
