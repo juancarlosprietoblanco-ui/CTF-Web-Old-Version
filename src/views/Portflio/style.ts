@@ -7,7 +7,7 @@ export const PortfolioContainer = styled.div`
 `;
 
 export const PortfolioHeader = styled.div`
-  padding: 6rem 8% 2rem;
+  padding: 3rem 8% 2rem;
   display: flex;
   /* flex-direction: column; */
   gap: 2rem;
@@ -24,6 +24,7 @@ interface DividerProps {
 }
 
 export const PortfolioHeaderTitle = styled.h1<DividerProps>`
+  padding: 3rem;
   color: ${({ theme, title }) =>
     title ? theme.colors.principal.pure : theme.colors.principal.codetofit};
   font-weight: 700;
@@ -60,7 +61,7 @@ export const PortfolioHeaderDefinition = styled.p`
 
 export const PortfolioExample = styled.div`
   /* height: 399px; */
-  padding: 3rem 3rem;
+  /* padding: 3rem 3rem; */
   display: flex;
   gap: 4rem;
   /* justify-content: center; */
@@ -68,7 +69,7 @@ export const PortfolioExample = styled.div`
   align-items: center;
 `;
 export const PortfolioWrapper = styled.div`
-  /* height: 399px; */
+  min-height: 500px;
   /* padding: 0 3rem; */
   display: flex;
   justify-content: center;

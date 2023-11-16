@@ -1,4 +1,6 @@
+import { useState } from "react";
 import ExampleProyect from "./ExampleProyect";
+import TEST from "../../assets/images/ElPais.jpeg";
 import {
   Divider,
   PortfolioContainer,
@@ -9,7 +11,42 @@ import {
   PortfolioWrapper,
 } from "./style";
 
+const projects = [
+  {
+    id: 1,
+    title: "El Pais",
+    imageSrc: TEST,
+    description: "Es un periódico digital, de índole de izquierda.",
+  },
+  {
+    id: 2,
+    title: "El Pais",
+    imageSrc: TEST,
+    description: "HELLOO HELLOO HELLO.",
+  },
+  {
+    id: 3,
+    title: "El Pais",
+    imageSrc: TEST,
+    description: "Es un periódico digital, de índole de izquierda.",
+  },
+  {
+    id: 4,
+    title: "El Pais",
+    imageSrc: TEST,
+    description: "Es un periódico digital, de índole de izquierda.",
+  },
+];
+
 const Portfolio = () => {
+  const [openProject, setOpenProject] = useState<number | null>(null); // Cambia el tipo a number
+
+  const handleToggle = (projectId: number | null) => {
+    setOpenProject((prevOpenProject) =>
+      prevOpenProject === projectId ? null : projectId
+    );
+  };
+
   return (
     <PortfolioContainer>
       <PortfolioHeader>
@@ -29,11 +66,14 @@ const Portfolio = () => {
           <Divider title={false} />
         </PortfolioHeaderTitle>
         <PortfolioWrapper>
-          <ExampleProyect></ExampleProyect>
-          <ExampleProyect></ExampleProyect> <ExampleProyect></ExampleProyect>{" "}
-          <ExampleProyect></ExampleProyect> <ExampleProyect></ExampleProyect>{" "}
-          <ExampleProyect></ExampleProyect> <ExampleProyect></ExampleProyect>{" "}
-          <ExampleProyect></ExampleProyect>
+          {projects.map((project) => (
+            <ExampleProyect
+              key={project.id}
+              projectData={project}
+              onToggle={handleToggle}
+              isOpen={openProject === project.id}
+            />
+          ))}
         </PortfolioWrapper>
       </PortfolioExample>
     </PortfolioContainer>

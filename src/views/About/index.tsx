@@ -1,15 +1,9 @@
 import { ChangeEvent, useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutContainer,
   AboutJobDefinition,
   AboutJobTitle,
   AboutJobWrap,
-  AboutMainDefinition,
-  AboutMainTitle,
-  AboutMainWrap,
-  ButtonAbout,
-  DivImgAbout,
   FormBlock,
   FormSectionJob,
   FromButton,
@@ -17,7 +11,6 @@ import {
   Input,
   StyledForm,
   Textarea,
-  Wrap,
 } from "./style";
 import Desktop from "../../assets/svg/Desktop";
 const About = () => {
@@ -80,7 +73,7 @@ const About = () => {
 
   return (
     <AboutContainer>
-      <AboutMainWrap>
+      {/* <AboutMainWrap>
         <Wrap>
           <AboutMainTitle>
             UN SOCIO FUERTE PARA DIGITALIZACIÓN DE SU NEGOCIO
@@ -101,7 +94,7 @@ const About = () => {
         <DivImgAbout>
           <Desktop />
         </DivImgAbout>
-      </AboutMainWrap>
+      </AboutMainWrap> */}
       <AboutJobWrap>
         <StyledForm method="" action="">
           <FormBlock>

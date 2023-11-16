@@ -10,6 +10,7 @@ declare module "styled-components" {
       principal: {
         codetofit: string;
         secondary: string;
+        terciary: string;
         bold: string;
         green: string;
         orion: string;

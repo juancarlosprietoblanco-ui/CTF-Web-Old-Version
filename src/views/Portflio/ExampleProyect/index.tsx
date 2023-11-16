@@ -1,7 +1,5 @@
-import { useRef, useState } from "react";
-import ElPais from "../../../assets/images/ElPais.jpeg";
+import { useState, useRef, FC } from "react";
 
-import Logo from "../../../assets/images/Captura de pantalla 2023-11-10 a las 18.46.21.png";
 import {
   ExampleContainer,
   ExampleDefinition,
@@ -15,16 +13,41 @@ import {
 } from "./style";
 import Arrow from "../../../assets/svg/Arrow";
 
-const ExampleProyect = () => {
+interface ProjectData {
+  id: number; // Añade un identificador único para cada proyecto
+
+  title: string;
+  imageSrc: string;
+  description: string;
+}
+
+interface ProjectData {
+  id: number;
+  title: string;
+  imageSrc: string;
+  description: string;
+}
+
+interface ExampleProyectProps {
+  projectData: ProjectData;
+  onToggle: (projectId: number | null) => void;
+  isOpen: boolean;
+}
+
+const ExampleProyect: FC<ExampleProyectProps> = ({
+  projectData,
+  onToggle,
+  isOpen,
+}) => {
   const [isHovered, setHovered] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const [isOpen, setIsOpen] = useState(false);
   const [isRotated, setIsRotated] = useState(false);
 
-  const toggleFaq = () => {
+  const toggleExample = () => {
+    onToggle(projectData.id);
     setIsRotated(!isRotated);
-    setIsOpen(!isOpen);
   };
+
   return (
     <div>
       <ExampleProyectContainer
@@ -35,28 +58,25 @@ const ExampleProyect = () => {
         <Overlay />
         <InnerContainer>
           <ImagePreview
-            src={ElPais}
+            src={projectData.imageSrc}
             alt="Web Page Preview"
             isHovered={isHovered}
           />
         </InnerContainer>
-        {/* <ImageCaption showText={showText}> </ImageCaption> */}
       </ExampleProyectContainer>
       <ImageCaption className={isOpen ? "active" : ""}>
         <ExampleContainer>
           <TitleExample>
-            <h3> El Pais</h3>
-
-            <div onClick={() => toggleFaq()}>
+            <h3>{projectData.title}</h3>
+            <div onClick={() => toggleExample()}>
               <RotatedArrow isRotated={isRotated}>
                 <Arrow />
               </RotatedArrow>
             </div>
           </TitleExample>
           <ExampleDefinition className={isOpen ? "active" : ""}>
-            <br />
             <p>
-              <small>Es un periodico digital, de indole de izquierda</small>
+              <small>{projectData.description}</small>
             </p>
           </ExampleDefinition>
         </ExampleContainer>

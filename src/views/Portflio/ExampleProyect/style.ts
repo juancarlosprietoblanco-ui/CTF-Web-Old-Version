@@ -45,7 +45,7 @@ export const Overlay = styled.div`
 
 export const ImageCaption = styled.div`
   width: 250px;
-  padding: 10px;
+  padding: 10px 15px;
   background-color: ${({ theme }) => theme.colors.principal.codetofit};
   border-bottom-left-radius: 15px;
   border-bottom-right-radius: 15px;
@@ -63,6 +63,9 @@ export const ImageCaption = styled.div`
 `;
 
 export const ExampleContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
   border-radius: 10px;
 `;
 

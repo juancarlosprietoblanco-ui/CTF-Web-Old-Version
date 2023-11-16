@@ -3,6 +3,8 @@ import styled from "styled-components";
 export const ServiceItemsContainer = styled.div`
   padding: 3rem 2rem 0.5rem 2rem;
   gap: 1rem;
+  /* background-color: ${({ theme }) => theme.colors.principal.codetofit}; */
+
   display: flex;
   flex-direction: column;
 `;

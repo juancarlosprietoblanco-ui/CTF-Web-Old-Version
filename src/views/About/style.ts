@@ -7,33 +7,6 @@ export const AboutContainer = styled.div`
   gap: 4rem;
 `;
 
-export const AboutMainWrap = styled.div`
-  display: grid;
-  gap: 2rem;
-  grid-template-columns: 1fr 1fr;
-  background-color: #e4edf0;
-  padding: 3rem;
-  border-radius: 15px;
-`;
-export const AboutMainTitle = styled.h1`
-  color: ${({ theme }) => theme.colors.principal.codetofit};
-`;
-export const AboutMainDefinition = styled.p``;
-
-export const ButtonAbout = styled.button`
-  width: fit-content;
-  border: none;
-  padding: 1rem 1.5rem;
-  font-size: 16px;
-  border-radius: 15px;
-  color: ${({ theme }) => theme.colors.principal.pure};
-  background-color: ${({ theme }) => theme.colors.principal.codetofit};
-`;
-export const Wrap = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-`;
 export const AboutJobWrap = styled.div``;
 export const AboutJobTitle = styled.h2``;
 export const AboutJobDefinition = styled.p``;
@@ -62,11 +35,6 @@ export const StyledForm = styled.form`
   gap: 2rem;
 `;
 
-export const DivImgAbout = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
 export const Input = styled.input`
   background-color: #eee;
   border-radius: 10px;

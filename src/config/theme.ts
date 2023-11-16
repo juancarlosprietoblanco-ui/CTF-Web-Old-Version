@@ -9,6 +9,7 @@ export const defaultTheme: DefaultTheme = {
     principal: {
       codetofit: "#053745",
       secondary: "#568192",
+      terciary: "#e4edf0",
       bold: "#ff9900",
       green: "#35ac19",
       orion: "#140F33",

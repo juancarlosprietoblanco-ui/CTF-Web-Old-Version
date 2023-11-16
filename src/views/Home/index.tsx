@@ -11,10 +11,12 @@ import PuzzleCTF from "./../../assets/images/puzzleCTF.png";
 import WaveAnimation from "./components/wave";
 import OurService from "./components/OurServices";
 import Faq from "../../components/FAQ";
-import ToolsProgram from "./components/ToolsProgram";
+import ToolsProgram from "../Service/components/ToolsProgram";
 import BudgetFooter from "./components/BudgetFooter";
 import ContactUs from "../../components/Arcontacus";
-import StepProduction from "./components/StepProduction";
+import StepProduction from "../Service/components/StepProduction";
+import AboutRedirect from "./components/AboutRedirect";
+import WorkRedirect from "./components/WorkRedirect";
 
 const Home: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -52,11 +54,11 @@ const Home: React.FC = () => {
         <WaveAnimation />
       </Container>
       <OurService />
+      <AboutRedirect />
       <Faq />
-
-      <StepProduction />
-      <ToolsProgram />
-      <Section>asdf</Section>
+      <WorkRedirect />
+      {/* <StepProduction /> */}
+      {/* <ToolsProgram /> */}
       {showBudgetFooter && <BudgetFooter />}
     </>
   );
