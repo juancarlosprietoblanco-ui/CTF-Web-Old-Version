@@ -1,10 +1,10 @@
 import styled from "styled-components";
 
 export const AboutContainer = styled.div`
-  padding: 8rem;
+  /* padding: 8rem 0; */
   display: flex;
   flex-direction: column;
-  gap: 4rem;
+  background-color: ${({ theme }) => theme.colors.principal.terciary};
 `;
 
 export const AboutJobWrap = styled.div``;
@@ -28,6 +28,8 @@ export const FormSectionJob = styled.div`
   }
 `;
 export const StyledForm = styled.form`
+  background-color: ${({ theme }) => theme.colors.principal.pure};
+  margin: 2rem;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -68,4 +70,14 @@ export const FromButton = styled.button`
   font-size: 19px;
   font-weight: 600;
   background-color: ${({ theme }) => theme.colors.principal.codetofit};
+`;
+
+export const AboutSection = styled.div`
+  background-color: ${({ theme }) => theme.colors.principal.terciary};
+  padding: 8rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
 `;

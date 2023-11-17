@@ -4,6 +4,7 @@ import {
   AboutJobDefinition,
   AboutJobTitle,
   AboutJobWrap,
+  AboutSection,
   FormBlock,
   FormSectionJob,
   FromButton,
@@ -73,28 +74,28 @@ const About = () => {
 
   return (
     <AboutContainer>
-      {/* <AboutMainWrap>
-        <Wrap>
-          <AboutMainTitle>
-            UN SOCIO FUERTE PARA DIGITALIZACIÓN DE SU NEGOCIO
-          </AboutMainTitle>
-          <AboutMainDefinition>
-            No dejamos nada al azar a la hora de digitalizar su negocio.
-          </AboutMainDefinition>
-          <AboutMainDefinition>
-            CodeToFit le ofrece un soporte completo, desde el análisis, el
-            diseño de la solución hasta la implementación. Conoce nuestro equipo
-            y obtendrá un socio fuerte en su camino hacia el futuro digital de
-            su negocio
-          </AboutMainDefinition>
-          <ButtonAbout>
-            <Link to={"/FormularioPresupuesto"}> Contactanos</Link>
-          </ButtonAbout>
-        </Wrap>
-        <DivImgAbout>
-          <Desktop />
-        </DivImgAbout>
-      </AboutMainWrap> */}
+      <AboutSection>
+        <div>
+          <h3>UN SOCIO FUERTE PARA DIGITALIZACIÓN DE SU NEGOCIO</h3>
+          <p>
+            Arrancamos en 2021 con una misión clara, proporcionar a nuestros
+            clientes herramientas de calidad con las que afrontar los retos que
+            se presentan en la era digital
+          </p>
+        </div>
+        <div>asdfsd</div>
+      </AboutSection>
+      <AboutSection>
+        <div>
+          <h3>UN SOCIO FUERTE PARA DIGITALIZACIÓN DE SU NEGOCIO</h3>
+          <p>
+            Arrancamos en 2021 con una misión clara, proporcionar a nuestros
+            clientes herramientas de calidad con las que afrontar los retos que
+            se presentan en la era digital
+          </p>
+        </div>
+        <div>adsf</div>
+      </AboutSection>
       <AboutJobWrap>
         <StyledForm method="" action="">
           <FormBlock>

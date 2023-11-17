@@ -43,3 +43,13 @@ export const WorkRedirectDefinition = styled.p`
 export const ImgWorkRedirect = styled.img`
   max-height: 400px;
 `;
+
+export const ButtonWorRedirect = styled.button`
+  width: fit-content;
+  border: none;
+  padding: 1rem 1.5rem;
+  font-size: 16px;
+  border-radius: 15px;
+  color: ${({ theme }) => theme.colors.principal.pure};
+  background-color: ${({ theme }) => theme.colors.principal.codetofit};
+`;

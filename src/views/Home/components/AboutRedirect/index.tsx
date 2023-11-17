@@ -4,12 +4,20 @@ import {
   AboutMainTitle,
   AboutMainWrap,
   ButtonAbout,
+  Circle,
+  Container,
   DivImgAbout,
+  Text,
+  Logo,
+  TextContainer,
   Wrap,
 } from "./style";
 import Desktop from "../../../../assets/svg/Desktop";
+import CTF from "../../../../assets/svg/CTF";
 
 const AboutRedirect = () => {
+  const text = "CTF-CodeToFit // CTF-CodeToFit //";
+
   return (
     <AboutMainWrap>
       <Wrap>
@@ -29,9 +37,21 @@ const AboutRedirect = () => {
           <Link to={"/FormularioPresupuesto"}> Contactanos</Link>
         </ButtonAbout>
       </Wrap>
-      <DivImgAbout>
+      {/* <DivImgAbout>
         <Desktop />
-      </DivImgAbout>
+      </DivImgAbout> */}
+      <Container>
+        <Circle>
+          <CTF />
+          <TextContainer>
+            {text.split("").map((char, i) => (
+              <Text key={i} style={{ transform: `rotate(${i * 10.3}deg)` }}>
+                {char}
+              </Text>
+            ))}
+          </TextContainer>
+        </Circle>
+      </Container>
     </AboutMainWrap>
   );
 };

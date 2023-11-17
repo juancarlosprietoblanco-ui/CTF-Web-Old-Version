@@ -1,4 +1,5 @@
 import {
+  ButtonWorRedirect,
   ImgWorkRedirect,
   WorkRedirectContent,
   WorkRedirectDefinition,
@@ -23,7 +24,7 @@ const WorkRedirect = () => {
           <b>100% remoto</b>
         </WorkRedirectDefinition>
         <Link to="/about">
-          <button>hello</button>
+          <ButtonWorRedirect>Join us</ButtonWorRedirect>
         </Link>
       </WorkRedirectSection>
       <WorkRedirectImg>
