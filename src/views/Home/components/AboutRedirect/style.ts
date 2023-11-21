@@ -3,14 +3,14 @@ import CTFLogo from "../../../../assets/svg/CTF";
 
 export const AboutMainWrap = styled.div`
   display: grid;
-  margin: 5rem;
-  grid-template-columns: 1fr 1fr;
+  /* margin: 5rem; */
+  grid-template-columns: 1fr 1fr 1fr;
   background-color: #e4edf0;
   padding: 3rem;
-  border-radius: 15px;
+  /* border-radius: 15px; */
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
-    margin: 2rem;
+    /* margin: 2rem; */
   }
 `;
 export const AboutMainTitle = styled.h1`
@@ -37,7 +37,7 @@ export const DivImgAbout = styled.div`
   align-items: center;
   justify-content: center;
   @media (max-width: 768px) {
-    display: none;
+    /* display: none; */
   }
 `;
 

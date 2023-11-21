@@ -20,14 +20,6 @@ import WorkRedirect from "./components/WorkRedirect";
 import PortfolioRedirect from "./components/PortfolioRedirect";
 
 const Home: React.FC = () => {
-  const imageUrls = [
-    "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2NTk0MDQ3MzQ&ixlib=rb-1.2.1&q=80&w=400",
-    "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2NTk0MDQ3MzQ&ixlib=rb-1.2.1&q=80&w=400",
-    "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2NTk0MDQ3MzQ&ixlib=rb-1.2.1&q=80&w=400",
-    "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2NTk0MDQ3MzQ&ixlib=rb-1.2.1&q=80&w=400",
-    "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE2NTk0MDQ3MzQ&ixlib=rb-1.2.1&q=80&w=400",
-  ];
-
   const [isScrolled, setIsScrolled] = useState(false);
   const [showBudgetFooter, setShowBudgetFooter] = useState(false);
 
@@ -63,8 +55,8 @@ const Home: React.FC = () => {
         <WaveAnimation />
       </Container>
       <OurService />
-      <PortfolioRedirect images={imageUrls} />
-      <PortfolioRedirect images={imageUrls} reverse />
+      <PortfolioRedirect />
+
       <AboutRedirect />
       <Faq />
       <WorkRedirect />

@@ -15,9 +15,9 @@ export const Container = styled.nav<NavbarWrapperProps>`
   justify-content: space-between;
   padding-left: 3rem;
   padding-right: 3rem;
-  background-color: ${({ theme }) => theme.colors.principal.codetofit};
-  /* background-color: ${({ theme, scrolled }) =>
-    scrolled ? theme.colors.principal.codetofit : "none"}; */
+  /* background-color: ${({ theme }) => theme.colors.principal.codetofit}; */
+  background-color: ${({ theme, scrolled }) =>
+    scrolled ? theme.colors.principal.codetofit : "none"};
   @media (max-width: 768px) {
     padding-left: 1rem;
     padding-right: 1rem;

@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
 
 export const AboutContainer = styled.div`
   /* padding: 8rem 0; */
@@ -30,11 +30,13 @@ export const FormSectionJob = styled.div`
 export const StyledForm = styled.form`
   background-color: ${({ theme }) => theme.colors.principal.pure};
   margin: 2rem;
-  width: 100%;
+  /* width: 100%; */
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2rem;
+  padding: 2rem 0;
+  border-radius: 15px;
 `;
 
 export const Input = styled.input`
@@ -80,4 +82,55 @@ export const AboutSection = styled.div`
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
   }
+`;
+
+export const Container = styled.div`
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
+export const Circle = styled.div`
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-radius: 100vmax;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
+export const Logo = styled.div`
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  background: url(CTFLogo);
+  background-size: cover;
+  border-radius: 100vmax;
+  background-position: center;
+`;
+
+export const textRotation = keyframes`
+  to {
+    transform: rotate(360deg);
+  }
+`;
+export const TextContainer = styled.div`
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  font-family: consolas;
+  color: #000;
+  font-size: 17px;
+  animation: ${textRotation} 8s linear infinite;
+`;
+
+export const Text = styled.p`
+  position: absolute;
+  left: 50%;
+  font-size: 1.2em;
+  transform-origin: 0 100px;
 `;

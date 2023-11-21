@@ -13,7 +13,7 @@ import {
   Wrap,
 } from "./style";
 import Desktop from "../../../../assets/svg/Desktop";
-import CTF from "../../../../assets/svg/CTF";
+import CTFLogo from "../../../../assets/images/CTF-LogoCompleto.png";
 
 const AboutRedirect = () => {
   const text = "CTF-CodeToFit // CTF-CodeToFit //";
@@ -27,6 +27,12 @@ const AboutRedirect = () => {
         <AboutMainDefinition>
           No dejamos nada al azar a la hora de digitalizar su negocio.
         </AboutMainDefinition>
+      </Wrap>
+      <DivImgAbout>
+        <img src={CTFLogo} alt="" />
+        {/* <Desktop /> */}
+      </DivImgAbout>
+      <Wrap>
         <AboutMainDefinition>
           CodeToFit le ofrece un soporte completo, desde el análisis, el diseño
           de la solución hasta la implementación. Conoce nuestro equipo y
@@ -37,10 +43,7 @@ const AboutRedirect = () => {
           <Link to={"/FormularioPresupuesto"}> Contactanos</Link>
         </ButtonAbout>
       </Wrap>
-      {/* <DivImgAbout>
-        <Desktop />
-      </DivImgAbout> */}
-      <Container>
+      {/* <Container>
         <Circle>
           <CTF />
           <TextContainer>
@@ -51,7 +54,7 @@ const AboutRedirect = () => {
             ))}
           </TextContainer>
         </Circle>
-      </Container>
+      </Container> */}
     </AboutMainWrap>
   );
 };

@@ -5,15 +5,20 @@ import {
   AboutJobTitle,
   AboutJobWrap,
   AboutSection,
+  Circle,
+  Container,
   FormBlock,
   FormSectionJob,
   FromButton,
   FromButtonSection,
   Input,
   StyledForm,
+  TextContainer,
   Textarea,
+  Text,
 } from "./style";
 import Desktop from "../../assets/svg/Desktop";
+import CTF from "../../assets/svg/CTF";
 const About = () => {
   const [campoNombre, setCampoNombre] = useState("");
   const [campoApellidos, setCampoApellidos] = useState("");
@@ -71,6 +76,7 @@ const About = () => {
 
     alert(message);
   };
+  const text = "CTF-CodeToFit // CTF-CodeToFit //";
 
   return (
     <AboutContainer>
@@ -83,19 +89,22 @@ const About = () => {
             se presentan en la era digital
           </p>
         </div>
-        <div>asdfsd</div>
-      </AboutSection>
-      <AboutSection>
         <div>
-          <h3>UN SOCIO FUERTE PARA DIGITALIZACIÓN DE SU NEGOCIO</h3>
-          <p>
-            Arrancamos en 2021 con una misión clara, proporcionar a nuestros
-            clientes herramientas de calidad con las que afrontar los retos que
-            se presentan en la era digital
-          </p>
+          <Container>
+            <Circle>
+              <CTF />
+              <TextContainer>
+                {text.split("").map((char, i) => (
+                  <Text key={i} style={{ transform: `rotate(${i * 10.3}deg)` }}>
+                    {char}
+                  </Text>
+                ))}
+              </TextContainer>
+            </Circle>
+          </Container>
         </div>
-        <div>adsf</div>
       </AboutSection>
+
       <AboutJobWrap>
         <StyledForm method="" action="">
           <FormBlock>
