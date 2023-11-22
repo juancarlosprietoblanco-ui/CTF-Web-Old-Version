@@ -4,46 +4,52 @@ import {
   AboutMainTitle,
   AboutMainWrap,
   ButtonAbout,
-  Circle,
-  Container,
   DivImgAbout,
-  Text,
-  Logo,
-  TextContainer,
   Wrap,
+  AboutMainContainer,
+  ImgAboutLogo,
 } from "./style";
 import Desktop from "../../../../assets/svg/Desktop";
 import CTFLogo from "../../../../assets/images/CTF-LogoCompleto.png";
+import ButtonCTF from "../../../../components/Button";
 
 const AboutRedirect = () => {
   const text = "CTF-CodeToFit // CTF-CodeToFit //";
 
   return (
-    <AboutMainWrap>
-      <Wrap>
-        <AboutMainTitle>
-          UN SOCIO FUERTE PARA DIGITALIZACIÓN DE SU NEGOCIO
-        </AboutMainTitle>
-        <AboutMainDefinition>
-          No dejamos nada al azar a la hora de digitalizar su negocio.
-        </AboutMainDefinition>
-      </Wrap>
-      <DivImgAbout>
-        <img src={CTFLogo} alt="" />
-        {/* <Desktop /> */}
-      </DivImgAbout>
-      <Wrap>
-        <AboutMainDefinition>
-          CodeToFit le ofrece un soporte completo, desde el análisis, el diseño
-          de la solución hasta la implementación. Conoce nuestro equipo y
-          obtendrá un socio fuerte en su camino hacia el futuro digital de su
-          negocio
-        </AboutMainDefinition>
-        <ButtonAbout>
-          <Link to={"/FormularioPresupuesto"}> Contactanos</Link>
-        </ButtonAbout>
-      </Wrap>
-      {/* <Container>
+    <AboutMainContainer>
+      <AboutMainTitle>
+        UN SOCIO FUERTE PARA DIGITALIZACIÓN DE SU NEGOCIO
+      </AboutMainTitle>
+      <AboutMainWrap>
+        <Wrap>
+          <AboutMainDefinition>
+            Desde análisis de competencia hasta la web más avanzada, innovativa
+            y eficaz del mercado.
+          </AboutMainDefinition>
+          <AboutMainDefinition>
+            Definimos, diseñamos y programamos completamente su sitio web que
+            contribuya a dar una imagen profesional a su empresa.
+          </AboutMainDefinition>
+          <AboutMainDefinition>
+            Conocénos, cuentanos tu proyecto, tu idea, y la hacemos
+            <b> realidad</b>.
+          </AboutMainDefinition>
+          <ButtonCTF to="/FormularioPresupuesto" buttonText="Contactanos" />
+        </Wrap>
+        <DivImgAbout>
+          <ImgAboutLogo src={CTFLogo} alt="" />
+          {/* <Desktop /> */}
+        </DivImgAbout>
+        {/* 
+        <Wrap>
+          <AboutMainDefinition>
+            Conócenos, cuentanos tu proyecto, tu idea, y la hacemos
+            <b> realidad</b>.
+          </AboutMainDefinition>
+          <ButtonCTF to="/FormularioPresupuesto" buttonText="Contactanos" />
+        </Wrap> */}
+        {/* <Container>
         <Circle>
           <CTF />
           <TextContainer>
@@ -55,7 +61,8 @@ const AboutRedirect = () => {
           </TextContainer>
         </Circle>
       </Container> */}
-    </AboutMainWrap>
+      </AboutMainWrap>
+    </AboutMainContainer>
   );
 };
 export default AboutRedirect;

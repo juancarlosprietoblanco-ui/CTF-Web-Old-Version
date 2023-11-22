@@ -14,6 +14,8 @@ export const MarqueeContainer = styled.div`
   width: 100%;
   font-size: 1.5rem;
   line-height: 1.5;
+  border: 8px solid ${({ theme }) => theme.colors.principal.codetofit};
+  border-radius: 15px;
 `;
 
 export const MarqueeGroup = styled.div<{ reverse?: boolean }>`
