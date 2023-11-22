@@ -34,7 +34,10 @@ export const ServiceItem = (props: ServiceItemProps) => {
         <ImgService> {props.imageUrl} </ImgService>
         <ServiceItemTitle>{props.title}</ServiceItemTitle>
       </ServiceFristSlide>
-      <ServiceSecondSlide isHovered={isHovered}>
+      <ServiceSecondSlide
+        isHovered={isHovered}
+        className={isHovered ? "active" : ""}
+      >
         <ServiceItemText>{props.description}</ServiceItemText>
       </ServiceSecondSlide>
     </ServiceItemCard>

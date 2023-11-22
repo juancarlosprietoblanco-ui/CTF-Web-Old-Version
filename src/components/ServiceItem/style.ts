@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const ServiceItemCard = styled.div`
   display: flex;
   flex-direction: column;
-  max-width: 30%;
+  /* max-width: 30%; */
   position: relative;
   cursor: pointer;
   @media (max-width: 776px) {
@@ -29,23 +29,25 @@ export const ServiceItemText = styled.p`
   font-weight: 500;
   white-space: break-spaces;
   padding-bottom: 2rem;
-  &:after {
+  /* max-height: 0; */
+  /* &:after {
     content: "";
     position: absolute;
     bottom: 15px;
     left: 50%;
     width: 30px;
     height: 4px; /* Ajustar el grosor del subrayado */
-    border-radius: 15px;
+  /* border-radius: 15px;
     background-color: ${({ theme }) =>
-      theme.colors.principal.bold}; /* Establecer el color amarillo */
-  }
+    theme.colors.principal.bold}; /* Establecer el color amarillo */
+  /* } */
 `;
 
 export const ImgService = styled.div``;
 
 interface ServiceSlideProps {
   isHovered: boolean;
+  className?: string;
 }
 export const ServiceFristSlide = styled.div<ServiceSlideProps>`
   position: relative;
@@ -63,19 +65,17 @@ export const ServiceFristSlide = styled.div<ServiceSlideProps>`
   justify-content: center;
   /* transition: border-bottom-right-radius 1.3s ease,
     border-bottom-left-radius 0.3s ease; */
-  transition: transform 1.3s ease;
-  transform: translateY(${({ isHovered }) => (isHovered ? "0" : "30%")});
+  /* transition: transform 1.3s ease;
+  transform: translateY(${({ isHovered }) => (isHovered ? "0" : "30%")}); */
   border-bottom-right-radius: ${({ isHovered }) => (isHovered ? "0" : "15px")};
   border-bottom-left-radius: ${({ isHovered }) => (isHovered ? "0" : "15px")};
+
   @media (max-width: 776px) {
+    border-radius: 15px;
     transform: none;
-    @media (max-width: 776px) {
-      border-radius: 15px;
-      transform: none;
-      &:hover {
-        background-color: ${({ theme }) =>
-          theme.colors.principal.bold}; /* Establecer el color amarillo */
-      }
+    &:hover {
+      background-color: ${({ theme }) =>
+        theme.colors.principal.bold}; /* Establecer el color amarillo */
     }
   }
 `;
@@ -89,11 +89,14 @@ export const ServiceSecondSlide = styled.div<ServiceSlideProps>`
   border-bottom-right-radius: 15px;
   border-bottom-left-radius: 15px;
   overflow: hidden;
-  transition: transform 1.5s ease, opacity 0.4s ease-in-out; /* Agregar una transición de opacidad */
-  opacity: ${({ isHovered }) =>
-    isHovered ? "1" : "0"}; /* Establecer opacidad inicial */
-  transform: translateY(${({ isHovered }) => (isHovered ? "0" : "-100%")});
-  @media (max-width: 776px) {
-    display: none;
+  max-height: 0;
+  transition: max-height 1.6s ease-out;
+  opacity: ${({ isHovered }) => (isHovered ? "1" : "0")};
+  /* transition: max-height 2.5s ease, opacity 0.4s ease-in-out; Agregar una transición de opacidad */
+  /* transform: translateY(${({ isHovered }) =>
+    isHovered ? "0" : "-100%"}); */
+  &.active {
+    max-height: 200px;
+    transition: max-height 1.6s ease-in;
   }
 `;
