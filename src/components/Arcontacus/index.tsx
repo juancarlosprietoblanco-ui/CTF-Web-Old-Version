@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import {
+  BGbackground,
   ContainerContactUs,
   DotAnimationPulse,
   IconContactUS,
@@ -7,6 +8,8 @@ import {
   MessageContact,
   OnlineContactUs,
   Pulsation,
+  TypeContactContainer,
+  TypeContactHeader,
 } from "./style";
 import Phone from "../../assets/svg/Phone";
 import Whatssap from "../../assets/svg/Whatssap";
@@ -41,10 +44,39 @@ const ContactUs = () => {
     return () => clearInterval(interval);
   }, []);
 
+  const [showMessage, setShowMessage] = useState(true);
+
+  const toggleMessage = () => {
+    setShowMessage(!showMessage);
+  };
   return (
     <ContainerContactUs>
-      <MessageButton>
-        <MessageContact>{messages[currentMessageIndex]}</MessageContact>
+      <MessageButton onClick={toggleMessage}>
+        {showMessage ? (
+          <MessageContact>{messages[currentMessageIndex]}</MessageContact>
+        ) : (
+          <TypeContactContainer showMessage={showMessage}>
+            <TypeContactHeader>¿Cómo quieres contactarnos?</TypeContactHeader>
+            <div>
+              <Whatssap />
+              Whatsapp
+            </div>
+            <div>
+              <Phone />
+              Te llamamos
+            </div>
+            <div>
+              <BGbackground>
+                <Email />
+              </BGbackground>
+              Quiero que me asesoren
+            </div>
+            <div>
+              <Email />
+              Enviar un email
+            </div>
+          </TypeContactContainer>
+        )}
         <OnlineContactUs />
         <IconContactUS>{icons[currentIcon]}</IconContactUS>
         <Pulsation />
