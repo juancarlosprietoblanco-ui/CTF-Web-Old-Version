@@ -2,6 +2,7 @@ import styled from "styled-components";
 
 export const Button = styled.button`
   width: fit-content;
+  max-height: 50px;
   border: none;
   padding: 1rem 1.5rem;
   font-size: 16px;

@@ -6,6 +6,7 @@ export const ServiceItemCard = styled.div`
   /* max-width: 30%; */
   position: relative;
   cursor: pointer;
+  align-items: center;
   @media (max-width: 776px) {
     max-width: 100%;
   }
@@ -52,15 +53,14 @@ interface ServiceSlideProps {
 export const ServiceFristSlide = styled.div<ServiceSlideProps>`
   position: relative;
   z-index: 1;
-  max-width: 300px;
-  min-width: 270px;
+  width: 300px;
   height: 200px;
   gap: 0.5rem;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: #1a1a1a;
+  background-color: #1a1a1ad6;
   border-radius: 15px;
   justify-content: center;
   /* transition: border-bottom-right-radius 1.3s ease,

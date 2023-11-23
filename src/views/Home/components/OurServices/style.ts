@@ -7,7 +7,7 @@ export const ServiceItemsContainer = styled.div`
 `;
 
 export const ServiceItemsWrapper = styled.div`
-  width: 80%;
+  /* width: 80%; */
   gap: 1rem;
   /* background-color: ${({ theme }) => theme.colors.principal.codetofit}; */
 
@@ -21,15 +21,18 @@ export const ServiceItemsHead = styled.h1`
 `;
 
 export const ServiceItems = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  /* gap: 2rem; */
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  /* flex-wrap: wrap; */
+  justify-content: center;
+  gap: 2rem;
   justify-content: space-around;
-
-  @media (max-width: 776px) {
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
     gap: 1rem;
   }
 `;

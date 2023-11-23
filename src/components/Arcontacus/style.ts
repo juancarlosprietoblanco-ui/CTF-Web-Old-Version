@@ -18,6 +18,13 @@ const pulse = keyframes`
 
 `;
 
+const animate1 = keyframes` 0% {
+    transform: translateY(-.3rem);
+  }
+  100% {
+    transform: translateY(.3rem);
+  }`;
+
 export const ContainerContactUs = styled.div`
   bottom: 20px;
   right: 20px;
@@ -26,7 +33,7 @@ export const ContainerContactUs = styled.div`
   height: 70px;
   opacity: 1;
   animation-duration: 1s;
-  animation-fill-mode: both;
+  /* animation-fill-mode: both; */
 `;
 
 export const MessageButton = styled.div`
@@ -52,6 +59,8 @@ export const IconContactUS = styled.div`
   background-color: ${({ theme }) => theme.colors.principal.pure};
   width: 50px;
   height: 50px;
+  top: 10px;
+  right: 10px;
   border-radius: 50px;
   position: absolute;
   overflow: hidden;
@@ -81,5 +90,49 @@ export const Pulsation = styled.div`
     background-color: ${({ theme }) => theme.colors.principal.black};
     animation: ${pulse} 2s infinite;
     animation-delay: 0.5s;
+  }
+`;
+
+export const MessageContact = styled.div`
+  display: flex;
+  min-height: 47px;
+  padding: 14px 20px 14px;
+  align-items: center;
+  white-space: nowrap;
+  color: grey;
+  position: absolute; /* Agrega esta línea */
+  top: -54px; /* Ajusta esta coordenada según tus necesidades */
+  right: 16%; /* Ajusta esta coordenada según tus necesidades */
+  background: white;
+  border-radius: 7px;
+  box-shadow: 1px 12px 33px rgba(0, 0, 0, 0.5);
+
+  &::before {
+    border: 10px solid white;
+    content: "";
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+    border-right-color: transparent;
+    position: absolute;
+    bottom: -18px;
+    right: 15px;
+    /* transform: rotate(-8deg); */
+  }
+`;
+
+export const DotAnimationPulse = styled.div`
+  background-color: grey;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 2px;
+  &:nth-of-type(1) {
+    animation: ${animate1} 0.4s alternate infinite linear;
+  }
+  &:nth-of-type(2) {
+    animation: ${animate1} 0.4s 0.13s alternate infinite linear;
+  }
+  &:nth-of-type(3) {
+    animation: ${animate1} 0.4s 0.26s alternate infinite linear;
   }
 `;
