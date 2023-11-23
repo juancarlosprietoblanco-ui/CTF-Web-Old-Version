@@ -98,6 +98,8 @@ export const MessageContact = styled.div`
   min-height: 47px;
   padding: 14px 20px 14px;
   align-items: center;
+  justify-content: center;
+  gap: 2px;
   white-space: nowrap;
   color: grey;
   position: absolute; /* Agrega esta línea */
@@ -125,7 +127,6 @@ export const DotAnimationPulse = styled.div`
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  margin-right: 2px;
   &:nth-of-type(1) {
     animation: ${animate1} 0.4s alternate infinite linear;
   }
