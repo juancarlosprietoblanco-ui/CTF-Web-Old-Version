@@ -138,22 +138,19 @@ export const DotAnimationPulse = styled.div`
   }
 `;
 
-export const TypeContactContainer = styled.div<{ showMessage: boolean }>`
+export const TypeContactContainer = styled.div`
   display: flex;
   transition: transform 0.5s;
-  /* transform-origin: top;
-  transform: ${(props) => (props.showMessage ? "scale(1)" : "scale(0)")}; */
-  /* width: 300px; */
-  /* padding: 14px 20px 14px; */
+
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
   white-space: nowrap;
   color: grey;
-  position: absolute; /* Agrega esta línea */
-  top: -210px; /* Ajusta esta coordenada según tus necesidades */
-  right: 16%; /* Ajusta esta coordenada según tus necesidades */
+  position: absolute;
+  top: -232px;
+  right: 16%;
   background: white;
   border-radius: 7px;
   box-shadow: 1px 12px 33px rgba(0, 0, 0, 0.5);
@@ -167,7 +164,6 @@ export const TypeContactContainer = styled.div<{ showMessage: boolean }>`
     position: absolute;
     bottom: -18px;
     right: 15px;
-    /* transform: rotate(-8deg); */
   }
 `;
 
@@ -183,7 +179,34 @@ export const TypeContactHeader = styled.div`
 
 export const BGbackground = styled.div`
   background-color: red;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   border-radius: 50%;
   width: 40px;
   height: 40px;
+`;
+
+export const TypeContactSection = styled.div`
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  &:hover {
+    background-color: blue;
+  }
+`;
+
+export const CloseTypeContactSection = styled.div`
+  background-color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  height: 25px;
+  width: 25px;
+  border-radius: 50%;
+  position: absolute;
+  top: -270px;
+  right: 0;
+  cursor: pointer;
 `;
