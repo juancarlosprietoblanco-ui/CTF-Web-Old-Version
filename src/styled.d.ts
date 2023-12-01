@@ -26,6 +26,9 @@ declare module "styled-components" {
         black: string;
       };
       extra: {
+        whatsapp: string;
+        phone: string;
+        mail: string;
         earth: string;
         crab: string;
         volans: string;

@@ -138,7 +138,7 @@ const FormularioPresupuesto = () => {
       message += `${key}: ${value}\n`;
     });
 
-    alert(message);
+    // alert(message);
   };
 
   return (

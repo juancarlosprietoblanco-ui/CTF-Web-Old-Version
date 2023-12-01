@@ -1,4 +1,10 @@
-const Email = () => {
+interface EmailProps {
+  color?: string;
+}
+
+const Email: React.FC<EmailProps> = ({ color }) => {
+  const defaultColor = color || "#000000"; // Negro por defecto si no se proporciona color
+
   return (
     <svg
       width="30px"
@@ -9,7 +15,7 @@ const Email = () => {
     >
       <path
         d="M4 7.00005L10.2 11.65C11.2667 12.45 12.7333 12.45 13.8 11.65L20 7"
-        stroke="#000000"
+        stroke={defaultColor}
         stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
@@ -20,7 +26,7 @@ const Email = () => {
         width="18"
         height="14"
         rx="2"
-        stroke="#000000"
+        stroke={defaultColor}
         stroke-width="2"
         stroke-linecap="round"
       />

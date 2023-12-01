@@ -137,19 +137,23 @@ export const DotAnimationPulse = styled.div`
     animation: ${animate1} 0.4s 0.26s alternate infinite linear;
   }
 `;
+interface TopContainerProps {
+  top: string;
+}
 
-export const TypeContactContainer = styled.div`
+export const TypeContactContainer = styled.div<TopContainerProps>`
   display: flex;
   transition: transform 0.5s;
+  z-index: 30000;
 
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 15px;
   white-space: nowrap;
   color: grey;
   position: absolute;
-  top: -232px;
+  top: ${(props) => props.top};
   right: 16%;
   background: white;
   border-radius: 7px;
@@ -168,6 +172,7 @@ export const TypeContactContainer = styled.div`
 `;
 
 export const TypeContactHeader = styled.div`
+  text-align: center;
   padding: 18px 15px;
   color: ${({ theme }) => theme.colors.principal.pure};
   font-size: 17px;
@@ -176,9 +181,20 @@ export const TypeContactHeader = styled.div`
   border-top-right-radius: 7px;
   background-color: ${({ theme }) => theme.colors.principal.black};
 `;
+interface BgColorProps {
+  theme: {
+    colors: {
+      principal: Record<string, string>;
+      extra: Record<string, string>;
+    };
+  };
+  palette: keyof BgColorProps["theme"]["colors"];
+  color: keyof BgColorProps["theme"]["colors"][keyof BgColorProps["theme"]["colors"]];
+}
+export const BGbackground = styled.div<BgColorProps>`
+  background-color: ${({ theme, palette, color }) =>
+    theme.colors[palette][color]};
 
-export const BGbackground = styled.div`
-  background-color: red;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -189,15 +205,28 @@ export const BGbackground = styled.div`
 
 export const TypeContactSection = styled.div`
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
   width: 100%;
+  font-size: 15px;
+  padding: 0 1rem;
+  color: ${({ theme }) => theme.colors.principal.black};
+  font-weight: 500;
+  &:first-child {
+    padding: 0.5 1rem 1rem 1rem;
+  }
+
+  &:last-child {
+    padding: 0 1rem 1rem 1rem;
+  }
   &:hover {
-    background-color: blue;
+    cursor: pointer;
+    background-color: ${({ theme }) => theme.colors.principal.terciary};
   }
 `;
 
-export const CloseTypeContactSection = styled.div`
-  background-color: black;
+export const CloseTypeContactSection = styled.div<TopContainerProps>`
+  background-color: ${({ theme }) => theme.colors.principal.black};
   display: flex;
   align-items: center;
   justify-content: center;
@@ -206,7 +235,112 @@ export const CloseTypeContactSection = styled.div`
   width: 25px;
   border-radius: 50%;
   position: absolute;
-  top: -270px;
-  right: 0;
+  top: ${(props) => props.top};
+  right: 10px;
   cursor: pointer;
+  transition: transform 0.3s;
+  &:hover {
+    transform: rotate(180deg); /* Rotar 180 grados en hover */
+  }
+
+  &:not(:hover) {
+    transform: rotate(
+      0deg
+    ); /* Volver a la posición original cuando no está en hover */
+  }
+`;
+
+export const TypeContactSectionForm = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
+// FORMULARIO
+export const FormSection = styled.div`
+  display: grid;
+  grid-template-columns: 1fr;
+  /* gap: 20px; */
+  width: 100%;
+`;
+
+export const Input = styled.input`
+  background-color: #eee;
+  border-radius: 10px;
+  border-width: 1px;
+  font-size: 14px;
+  padding: 16px;
+  width: 100%;
+`;
+
+export const StyledFormContact = styled.form`
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+`;
+
+export const FromButtonSectionContact = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+`;
+
+export const FromButtonContact = styled.button`
+  cursor: ${({ disabled }) => (disabled ? "not-allowed" : "pointer")};
+  opacity: ${({ disabled }) => (disabled ? "0.5" : "1")};
+  padding: 0.3em 1em;
+  color: ${({ theme }) => theme.colors.principal.pure};
+  border-radius: 10px;
+  border: none;
+  font-size: 19px;
+  font-weight: 600;
+  background-color: ${({ theme }) => theme.colors.principal.codetofit};
+`;
+export const CheckboxContainer = styled.label`
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 17px;
+  user-select: none;
+`;
+
+export const StyledCheckbox = styled.span`
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 25px;
+  width: 25px;
+  background-color: #eee;
+  border-radius: 15px;
+  border: 1px solid black;
+`;
+
+export const Checkmark = styled.span`
+  position: absolute;
+  left: 9px;
+  top: 5px;
+  width: 5px;
+  height: 10px;
+  border: 1px solid white;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+  display: none;
+`;
+export const HiddenCheckbox = styled.input.attrs({ type: "checkbox" })`
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+
+  &:checked + ${StyledCheckbox} {
+    background-color: ${({ theme }) =>
+      theme.colors.principal.codetofit || "#eee"};
+  }
+  &:checked + ${StyledCheckbox} ${Checkmark} {
+    display: block;
+  }
 `;

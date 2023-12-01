@@ -25,6 +25,9 @@ export const defaultTheme: DefaultTheme = {
       black: "#000000",
     },
     extra: {
+      whatsapp: "#1EBEA5",
+      phone: "#6889FF",
+      mail: "#C0C0C0",
       earth: "#426DD8",
       crab: "#857BF9",
       volans: "#FF97D5",
