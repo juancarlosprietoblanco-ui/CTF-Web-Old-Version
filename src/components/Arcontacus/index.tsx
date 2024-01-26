@@ -4,18 +4,14 @@ import {
   CloseTypeContactSection,
   ContainerContactUs,
   DotAnimationPulse,
-  FormSection,
   IconContactUS,
-  Input,
   MessageButton,
   MessageContact,
   OnlineContactUs,
   Pulsation,
-  StyledFormContact,
   TypeContactContainer,
   TypeContactHeader,
-  TypeContactSection,
-  TypeContactSectionForm,
+  TypeContactSectionLogo,
 } from "./style";
 import Phone from "../../assets/svg/Phone";
 import Whatssap from "../../assets/svg/Whatssap";
@@ -76,6 +72,7 @@ const ContactUs = () => {
       placeholder: "Nombre *",
       regex: /^[A-Za-z]+$/,
       required: true,
+      textArea: false,
     },
     {
       name: "email",
@@ -85,6 +82,7 @@ const ContactUs = () => {
       regex: /^\d{0,13}$/,
       required: true,
       requieredSymbol: "*",
+      textArea: false,
     },
     {
       name: "mensaje",
@@ -93,6 +91,7 @@ const ContactUs = () => {
       placeholder: "Escribenos tu mensaje",
       required: true,
       requieredSymbol: "*",
+      textArea: true,
     },
   ];
   const [currentIcon, setCurrentIcon] = useState(0);
@@ -101,11 +100,6 @@ const ContactUs = () => {
   const [callMe, setCallMe] = useState(false);
   const [emailMe, setEmailMe] = useState(false);
   const [showTypeContact, setShowTypeContact] = useState(false);
-  const [campoNombre, setCampoNombre] = useState("");
-  const [campoEmail, setCampoEmail] = useState("");
-  const [campoTelefono, setCampoTelefono] = useState("");
-  const [isChecked, setIsChecked] = useState(false);
-  const [detallesProyecto, setDetallesProyecto] = useState("");
 
   const icons = [<Phone />, <Whatssap />, <Email />, <Phone />];
   useEffect(() => {
@@ -118,11 +112,12 @@ const ContactUs = () => {
   }, []);
 
   const openTypeContact = () => {
-    setShowMessage(false);
-    setShowTypeContact(true);
-
-    setEmailMe(false);
-    setCallMe(false);
+    if (!emailMe && !callMe) {
+      setShowMessage(false);
+      setShowTypeContact(true);
+      setEmailMe(false);
+      setCallMe(false);
+    }
   };
 
   const closeTypeContact = () => {
@@ -165,45 +160,45 @@ const ContactUs = () => {
       )}
       {showTypeContact && (
         <>
-          <CloseTypeContactSection onClick={closeTypeContact} top="-340px">
+          <CloseTypeContactSection onClick={closeTypeContact} top="-344px">
             <CloseSymbol />
           </CloseTypeContactSection>
-          <TypeContactContainer top="-300px">
+          <TypeContactContainer top="-304px">
             <TypeContactHeader>¿Cómo quieres contactarnos?</TypeContactHeader>
-            <TypeContactSection>
+            <TypeContactSectionLogo>
               <BGbackground palette="extra" color="whatsapp">
                 <Whatssap color="white" />
               </BGbackground>
               Whatsapp
-            </TypeContactSection>
-            <TypeContactSection onClick={openCallMe}>
+            </TypeContactSectionLogo>
+            <TypeContactSectionLogo onClick={openCallMe}>
               <BGbackground palette="extra" color="phone">
                 <Phone color="white" />
               </BGbackground>
               Te llamamos
-            </TypeContactSection>
-            <TypeContactSection>
+            </TypeContactSectionLogo>
+            <TypeContactSectionLogo>
               <BGbackground palette="extra" color="mail">
                 <Email color="white" />
               </BGbackground>
               Quiero que me asesoren
-            </TypeContactSection>
-            <TypeContactSection onClick={openEmailMe}>
+            </TypeContactSectionLogo>
+            <TypeContactSectionLogo onClick={openEmailMe}>
               <BGbackground palette="principal" color="black">
                 <Email color="white" />
               </BGbackground>
               Enviar un email
-            </TypeContactSection>
+            </TypeContactSectionLogo>
           </TypeContactContainer>
         </>
       )}
       {emailMe && (
         <>
           <div>
-            <CloseTypeContactSection onClick={closeTypeContact} top="-485px">
+            <CloseTypeContactSection onClick={closeTypeContact} top="-520px">
               <CloseSymbol />
             </CloseTypeContactSection>
-            <TypeContactContainer top="-448px">
+            <TypeContactContainer top="-483px">
               <GenericForm
                 contactTitle={"Escribenos un email"}
                 fields={fieldsEmail}
@@ -216,10 +211,10 @@ const ContactUs = () => {
       )}
       {callMe && (
         <div>
-          <CloseTypeContactSection onClick={closeTypeContact} top="-485px">
+          <CloseTypeContactSection onClick={closeTypeContact} top="-471px">
             <CloseSymbol />
           </CloseTypeContactSection>
-          <TypeContactContainer top="-448px">
+          <TypeContactContainer top="-432px">
             <GenericForm
               contactTitle={"¡Te llamamos! Deja tu número de teléfono."}
               fields={fieldsCall}

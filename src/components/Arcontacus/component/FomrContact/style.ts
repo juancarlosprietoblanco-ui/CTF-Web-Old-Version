@@ -44,6 +44,17 @@ export const Input = styled.input`
   width: 100%;
 `;
 
+export const Textarea = styled.textarea`
+  background-color: #eee;
+  border-radius: 10px;
+  border-width: 1px;
+  font-size: 14px;
+  padding: 16px;
+  width: 100%;
+  resize: none;
+  height: 100px;
+`;
+
 export const StyledFormContact = styled.form`
   width: 100%;
   display: flex;

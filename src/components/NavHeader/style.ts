@@ -8,16 +8,15 @@ export const Container = styled.nav<NavbarWrapperProps>`
   top: 0;
   left: 0;
   z-index: 1000;
+  height: 90px;
   width: 100%;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding-left: 3rem;
-  padding-right: 3rem;
+  padding-left: 5rem;
+  padding-right: 5rem;
   background-color: ${({ theme }) => theme.colors.principal.codetofit};
-  /* background-color: ${({ theme, scrolled }) =>
-    scrolled ? theme.colors.principal.codetofit : "none"}; */
+
   @media (max-width: 768px) {
     padding-left: 1rem;
     padding-right: 1rem;
@@ -65,8 +64,6 @@ export const NavbarHeader = styled.div`
 export const NavbarMenu = styled.div<NavbarWrapperProps>`
   display: flex;
   align-items: center;
-  flex-basis: auto;
-  flex-grow: 1;
 
   @media (max-width: 768px) {
     background-color: ${({ theme }) => theme.colors.principal.pure};
@@ -82,7 +79,7 @@ export const NavbarMenu = styled.div<NavbarWrapperProps>`
   }
 
   .navbar-nav {
-    margin-left: auto;
+    /* margin-left: auto; */
     flex-direction: row;
     display: flex;
     padding-left: 0;
@@ -98,17 +95,16 @@ export const NavbarMenu = styled.div<NavbarWrapperProps>`
 
     > li {
       > a {
-        color: ${({ theme, scrolled }) =>
-          scrolled
-            ? theme.colors.principal.pure
-            : theme.colors.principal.black};
+        color: ${({ theme }) => theme.colors.principal.pure};
         text-decoration: none;
         display: inline-block;
         padding: 0.5rem 1rem;
         font-size: 24px;
+        line-height: 17px;
+        font-weight: 500;
 
         &:hover {
-          color: #66f;
+          color: #e4edf0;
         }
 
         @media (max-width: 768px) {

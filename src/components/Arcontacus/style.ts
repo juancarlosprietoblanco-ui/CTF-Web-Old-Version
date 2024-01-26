@@ -140,22 +140,32 @@ export const DotAnimationPulse = styled.div`
 interface TopContainerProps {
   top: string;
 }
+const appearFromBottom = keyframes`
+  from {
+    transform: translateY(-20%);
+    
+  }
+  to {
+    transform: translateY(0%);
+    
+  }
+`;
+
+export const TypeContactSection = styled.div``;
 
 export const TypeContactContainer = styled.div<TopContainerProps>`
   display: flex;
-  transition: transform 0.5s;
+  animation: ${appearFromBottom} 0.5s ease;
   z-index: 30000;
-
+  background-color: white;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 15px;
   white-space: nowrap;
   color: grey;
   position: absolute;
   top: ${(props) => props.top};
   right: 16%;
-  background: white;
   border-radius: 7px;
   box-shadow: 1px 12px 33px rgba(0, 0, 0, 0.5);
 
@@ -203,22 +213,17 @@ export const BGbackground = styled.div<BgColorProps>`
   height: 40px;
 `;
 
-export const TypeContactSection = styled.div`
+export const TypeContactSectionLogo = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
   width: 100%;
+  padding: 10px 1rem;
+
   font-size: 15px;
-  padding: 0 1rem;
   color: ${({ theme }) => theme.colors.principal.black};
   font-weight: 500;
-  &:first-child {
-    padding: 0.5 1rem 1rem 1rem;
-  }
 
-  &:last-child {
-    padding: 0 1rem 1rem 1rem;
-  }
   &:hover {
     cursor: pointer;
     background-color: ${({ theme }) => theme.colors.principal.terciary};
@@ -238,7 +243,6 @@ export const CloseTypeContactSection = styled.div<TopContainerProps>`
   top: ${(props) => props.top};
   right: 10px;
   cursor: pointer;
-  transition: transform 0.3s;
   &:hover {
     transform: rotate(180deg); /* Rotar 180 grados en hover */
   }

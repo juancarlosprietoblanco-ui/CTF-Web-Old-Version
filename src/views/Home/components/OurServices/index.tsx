@@ -32,7 +32,7 @@ const OurService = () => {
             title="Integración de sistemas"
             description="Integramos las aplicaciones de su empresa con terceros, utilizando los estandares existentes, tanto en la nube como en sus propios servidores."
           />{" "}
-          <ServiceItem
+          {/* <ServiceItem
             imageUrl={<System />}
             title="Integración de sistemas"
             description="Integramos las aplicaciones de su empresa con terceros, utilizando los estandares existentes, tanto en la nube como en sus propios servidores."
@@ -44,9 +44,9 @@ const OurService = () => {
           />{" "}
           <ServiceItem
             imageUrl={<System />}
-            title="Integración de sistemas"
+            title="Soporte Técnico"
             description="Integramos las aplicaciones de su empresa con terceros, utilizando los estandares existentes, tanto en la nube como en sus propios servidores."
-          />
+          /> */}
         </ServiceItems>
       </ServiceItemsWrapper>
     </ServiceItemsContainer>

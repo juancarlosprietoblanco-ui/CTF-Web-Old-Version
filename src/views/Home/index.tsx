@@ -18,6 +18,7 @@ import StepProduction from "../Service/components/StepProduction";
 import AboutRedirect from "./components/AboutRedirect";
 import WorkRedirect from "./components/WorkRedirect";
 import PortfolioRedirect from "./components/PortfolioRedirect";
+import TextAnimation from "./components/TextAnimation";
 
 const Home: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -44,13 +45,24 @@ const Home: React.FC = () => {
           <TitleIntroduction>
             Te ayudamos a encajar las piezas
           </TitleIntroduction>
+          <DefinitionIntroduction>Desarrollamos tu</DefinitionIntroduction>
+          <TextAnimation
+            words={[
+              "startup",
+              "Aplicaciones a medida",
+              "Integración de sistema",
+              "Desarrollo Web",
+            ]}
+            colors={["#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF"]}
+            id="text"
+          />
           <DefinitionIntroduction>
             Somos especialistas en transformación digital, desarrollo de
             aplicaciones web e integración de sistemas
           </DefinitionIntroduction>
         </LeftIntroduction>
         <RightIntroduction>
-          <img src={PuzzleCTF} alt="" />
+          {/* <img src={PuzzleCTF} alt="" /> */}
         </RightIntroduction>
         <WaveAnimation />
       </Container>

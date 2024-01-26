@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const WorkRedirectContent = styled.div`
-  padding: 2rem;
+  padding: 2rem 8rem;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   /* display: flex; */

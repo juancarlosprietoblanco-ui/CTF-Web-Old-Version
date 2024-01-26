@@ -2,7 +2,8 @@ import styled from "styled-components";
 
 export const PortfolioRedirectContainer = styled.div`
   display: grid;
-  margin: 5rem;
+  /* margin: 5rem; */
+  padding: 5rem 8rem;
   grid-template-columns: 1fr 1fr;
   gap: 2rem;
   /* background-color: #e4edf0;

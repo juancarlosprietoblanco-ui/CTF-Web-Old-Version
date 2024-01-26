@@ -137,6 +137,7 @@ import {
   Input,
   RequiredColor,
   StyledCheckbox,
+  Textarea,
   TypeContactDiv,
   TypeContactHeader,
   TypeContactTitle,
@@ -150,6 +151,7 @@ interface Field {
   regex?: RegExp;
   required?: boolean;
   requieredSymbol?: string;
+  textArea?: boolean;
 }
 
 interface GenericFormProps {
@@ -168,7 +170,8 @@ const GenericForm: React.FC<GenericFormProps> = ({
   const [formData, setFormData] = useState<Record<string, string>>({});
 
   const handleInputChange =
-    (name: string) => (e: ChangeEvent<HTMLInputElement>) => {
+    (name: string) =>
+    (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const inputValue = e.target.value;
       setFormData((prevData) => ({
         ...prevData,
@@ -189,17 +192,26 @@ const GenericForm: React.FC<GenericFormProps> = ({
           <TypeContactTitle>
             {field.label} <RequiredColor>{field.requieredSymbol}</RequiredColor>
           </TypeContactTitle>
-          <Input
-            type={field.type}
-            name={field.name}
-            value={formData[field.name] || ""}
-            placeholder={field.placeholder}
-            onChange={handleInputChange(field.name)}
-            required={field.required}
-          />
+          {field.textArea ? (
+            <Textarea
+              name={field.name}
+              value={formData[field.name] || ""}
+              placeholder={field.placeholder}
+              onChange={handleInputChange(field.name)}
+              required={field.required}
+            />
+          ) : (
+            <Input
+              type={field.type}
+              name={field.name}
+              value={formData[field.name] || ""}
+              placeholder={field.placeholder}
+              onChange={handleInputChange(field.name)}
+              required={field.required}
+            />
+          )}
         </TypeContactDiv>
       ))}
-
       <CheckboxContainer>
         <TypeContactTitle>
           Acepto política de privacidad
