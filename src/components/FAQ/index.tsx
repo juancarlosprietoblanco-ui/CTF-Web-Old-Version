@@ -1,6 +1,5 @@
 import Arrow from "../../assets/svg/Arrow";
 import {
-  Divider,
   FaqAboutUs,
   FaqContainer,
   FaqDefinition,
